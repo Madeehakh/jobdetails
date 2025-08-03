@@ -1,177 +1,257 @@
+// "use client";
+
+// import React, { useEffect, useRef } from "react";
+
+// export default function JobDetailsModal({ job, onClose }) {
+//     const modalRef = useRef();
+
+//     useEffect(() => {
+//         function handleClickOutside(event) {
+//             if (modalRef.current && !modalRef.current.contains(event.target)) {
+//                 onClose();
+//             }
+//         }
+
+//         function handleEsc(event) {
+//             if (event.key === "Escape") {
+//                 onClose();
+//             }
+//         }
+
+//         document.addEventListener("mousedown", handleClickOutside);
+//         document.addEventListener("keydown", handleEsc);
+//         return () => {
+//             document.removeEventListener("mousedown", handleClickOutside);
+//             document.removeEventListener("keydown", handleEsc);
+//         };
+//     }, [onClose]);
+
+//     if (!job) return null;
+
+//     function capitalizeWords(str = "") {
+//         return str
+//             .toLowerCase()
+//             .split(" ")
+//             .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+//             .join(" ");
+//     }
+
+//     function capitalizeSentences(text = "") {
+//         return text
+//             .split(/([.?!]\s*)/g)
+//             .map((part, i) =>
+//                 i % 2 === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part
+//             )
+//             .join("");
+//     }
+
+//     return (
+//         <>
+//             {/* Overlay and Modal */}
+//             <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+//                 <div
+//                     ref={modalRef}
+//                     className="relative w-[90%] max-w-5xl bg-white rounded-xl shadow-lg p-8 overflow-y-auto max-h-[90vh] custom-scrollbar"
+//                 >
+//                     <h2 className="text-4xl font-bold text-gray-800 mb-4">
+//                         {capitalizeWords(job.Title)}
+//                     </h2>
+
+//                     <p className="text-gray-700 text-lg mb-2">
+//                         <strong>🏢 Company:</strong> {capitalizeWords(job.Company)}
+//                     </p>
+//                     <p className="text-gray-700 text-lg mb-2">
+//                         <strong>📍 Location:</strong> {capitalizeWords(job.City)}
+//                     </p>
+//                     <p className="text-gray-700 text-lg mb-2">
+//                         <strong>🧑‍💼 Experience:</strong> {job.Experience || "Not mentioned"}
+//                     </p>
+//                     <p className="text-gray-700 text-lg mb-2">
+//                         <strong>🕒 Job Type:</strong> {job["Job Type"]}
+//                     </p>
+//                     <p className="text-gray-700 text-lg mb-2">
+//                         <strong>📅 Posting Date:</strong>
+//                         {job["Posting Date"]}
+//                     </p>
+//                     <p className="text-gray-700 text-lg mb-2">
+//                         <strong>⏳ Apply Before:</strong> {job["Apply Before"]}
+//                     </p>
+//                     <p className="text-gray-700 text-lg mb-4">
+//                         <strong>💰 Salary:</strong> {job.Salary || "Not mentioned"}
+//                     </p>
+
+//                    <p className="text-gray-800 text-lg leading-relaxed whitespace-pre-line">
+//                       <strong className="text-2xl">Job Description</strong><br /> 
+//                       {capitalizeSentences(job.Description)}
+//                     </p>
+
+//                     {job.Skills && (
+//                       <div className="mt-6">
+//                         <strong className="text-lg text-gray-800">Required Skills:</strong>
+//                         <ul className="list-disc list-inside mt-2 text-gray-700">
+//                           {job.Skills.split(",").map((skill, index) => (
+//                             <li key={index}>{skill.trim()}</li>
+//                           ))}
+//                         </ul>
+//                       </div>
+//                     )}
+                    
+//                     <div className="mt-6 flex flex-wrap gap-3 justify-end items-center">
+//                         {/* Share Job */}
+//                         <button
+//                             onClick={() => {
+//                                 const shareData = {
+//                                     title: job.Title,
+//                                     text: `Check out this job at ${job.Company}`,
+//                                     url: window.location.href,
+//                                 };
+//                                 if (navigator.share) {
+//                                     navigator.share(shareData).catch(console.error);
+//                                 } else {
+//                                     navigator.clipboard.writeText(window.location.href);
+//                                     alert("Link copied to clipboard");
+//                                 }
+//                             }}
+//                             className="bg-gray-200 text-gray-800 px-4 py-2 rounded-md text-lg font-medium hover:bg-gray-300 transition"
+//                         >
+//                             🔗 Share Job
+//                         </button>
+
+//                         {/* Add to Favorites */}
+//                         <button
+//                             onClick={() => alert("Added to favorites!")} // Replace with real logic
+//                             className="bg-gray-200 text-gray-800 px-4 py-2 rounded-md text-lg font-medium hover:bg-gray-300 transition"
+//                         >
+//                             ❤️ Add to Favorites
+//                         </button>
+
+//                         {/* Apply Now */}
+//                         <a
+//                           href={job["Job URL"] || "#"}
+//                           target="_blank"
+//                           rel="noopener noreferrer"
+//                           className="bg-gray-900 text-white px-6 py-2 rounded-md text-lg font-medium hover:bg-gray-800 transition"
+//                         >
+//                           Apply Now
+//                         </a>
+                                                
+//                     </div>
+//                 </div>
+//             </div>
+
+//             {/* Close Button (floating) */}
+//             <button
+//                 style={{
+//                     position: "fixed",
+//                     bottom: "30px",
+//                     right: "30px",
+//                     cursor: "pointer",
+//                     background: "#111",
+//                     color: "#fff",
+//                     width: "60px",
+//                     height: "60px",
+//                     display: "flex",
+//                     alignItems: "center",
+//                     justifyContent: "center",
+//                     borderRadius: "12px",
+//                     boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)",
+//                     zIndex: 9999,
+//                     transition: "opacity 0.3s ease-in-out",
+//                 }}
+//                 onClick={onClose}
+//                 aria-label="Close modal"
+//             >
+//                 <svg
+//                     fill="none"
+//                     viewBox="0 0 24 24"
+//                     stroke="white"
+//                     strokeWidth={2.5}
+//                     width="26"
+//                     height="26"
+//                 >
+//                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+//                 </svg>
+//             </button>
+//         </>
+//     );
+// }
+
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
+import { createPortal } from "react-dom";
+import { FaTimes, FaShareAlt } from "react-icons/fa";
 
-export default function JobDetailsModal({ job, onClose }) {
-    const modalRef = useRef();
+export default function JobDetailsModal({ job, onClose, isQuick }) {
+  if (!job) return null;
 
-    useEffect(() => {
-        function handleClickOutside(event) {
-            if (modalRef.current && !modalRef.current.contains(event.target)) {
-                onClose();
-            }
-        }
+  const shareJob = () => {
+    const url = `${window.location.origin}/jobs/${job._id}`;
+    navigator.clipboard.writeText(url);
+    alert("Job link copied to clipboard!");
+  };
 
-        function handleEsc(event) {
-            if (event.key === "Escape") {
-                onClose();
-            }
-        }
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 p-4">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-lg shadow-lg p-6">
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-3 text-gray-600 hover:text-gray-800"
+        >
+          <FaTimes className="w-5 h-5" />
+        </button>
 
-        document.addEventListener("mousedown", handleClickOutside);
-        document.addEventListener("keydown", handleEsc);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-            document.removeEventListener("keydown", handleEsc);
-        };
-    }, [onClose]);
+        {/* Title */}
+        {isQuick && (
+          <h2 className="text-2xl font-bold mb-4 text-center text-gray-900 uppercase">
+            {job.Title}
+          </h2>
+        )}
 
-    if (!job) return null;
+        {/* Job Info */}
+        <div className={`space-y-2 ${isQuick ? "text-base" : "text-sm"} text-gray-700`}>
+          {!isQuick && <p><strong>Title:</strong> {job.Title}</p>}
+          <p><strong>Company:</strong> {job.Company}</p>
+          <p><strong>City:</strong> {job.City}</p>
+          <p><strong>Area:</strong> {job.Area || "Not mentioned"}</p>
+          <p><strong>Job Type:</strong> {job["Job Type"]}</p>
+          <p><strong>Salary:</strong> {job.Salary || "Not disclosed"}</p>
+          <p><strong>Remote:</strong> {job.Remote ? "Yes" : "No"}</p>
+        </div>
 
-    function capitalizeWords(str = "") {
-        return str
-            .toLowerCase()
-            .split(" ")
-            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(" ");
-    }
-
-    function capitalizeSentences(text = "") {
-        return text
-            .split(/([.?!]\s*)/g)
-            .map((part, i) =>
-                i % 2 === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part
-            )
-            .join("");
-    }
-
-    return (
-        <>
-            {/* Overlay and Modal */}
-            <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
-                <div
-                    ref={modalRef}
-                    className="relative w-[90%] max-w-5xl bg-white rounded-xl shadow-lg p-8 overflow-y-auto max-h-[90vh] custom-scrollbar"
-                >
-                    <h2 className="text-4xl font-bold text-gray-800 mb-4">
-                        {capitalizeWords(job.Title)}
-                    </h2>
-
-                    <p className="text-gray-700 text-lg mb-2">
-                        <strong>🏢 Company:</strong> {capitalizeWords(job.Company)}
-                    </p>
-                    <p className="text-gray-700 text-lg mb-2">
-                        <strong>📍 Location:</strong> {capitalizeWords(job.City)}
-                    </p>
-                    <p className="text-gray-700 text-lg mb-2">
-                        <strong>🧑‍💼 Experience:</strong> {job.Experience || "Not mentioned"}
-                    </p>
-                    <p className="text-gray-700 text-lg mb-2">
-                        <strong>🕒 Job Type:</strong> {job["Job Type"]}
-                    </p>
-                    <p className="text-gray-700 text-lg mb-2">
-                        <strong>📅 Posting Date:</strong>
-                        {job["Posting Date"]}
-                    </p>
-                    <p className="text-gray-700 text-lg mb-2">
-                        <strong>⏳ Apply Before:</strong> {job["Apply Before"]}
-                    </p>
-                    <p className="text-gray-700 text-lg mb-4">
-                        <strong>💰 Salary:</strong> {job.Salary || "Not mentioned"}
-                    </p>
-
-                   <p className="text-gray-800 text-lg leading-relaxed whitespace-pre-line">
-                      <strong className="text-2xl">Job Description</strong><br /> 
-                      {capitalizeSentences(job.Description)}
-                    </p>
-
-                    {job.Skills && (
-                      <div className="mt-6">
-                        <strong className="text-lg text-gray-800">Required Skills:</strong>
-                        <ul className="list-disc list-inside mt-2 text-gray-700">
-                          {job.Skills.split(",").map((skill, index) => (
-                            <li key={index}>{skill.trim()}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    
-                    <div className="mt-6 flex flex-wrap gap-3 justify-end items-center">
-                        {/* Share Job */}
-                        <button
-                            onClick={() => {
-                                const shareData = {
-                                    title: job.Title,
-                                    text: `Check out this job at ${job.Company}`,
-                                    url: window.location.href,
-                                };
-                                if (navigator.share) {
-                                    navigator.share(shareData).catch(console.error);
-                                } else {
-                                    navigator.clipboard.writeText(window.location.href);
-                                    alert("Link copied to clipboard");
-                                }
-                            }}
-                            className="bg-gray-200 text-gray-800 px-4 py-2 rounded-md text-lg font-medium hover:bg-gray-300 transition"
-                        >
-                            🔗 Share Job
-                        </button>
-
-                        {/* Add to Favorites */}
-                        <button
-                            onClick={() => alert("Added to favorites!")} // Replace with real logic
-                            className="bg-gray-200 text-gray-800 px-4 py-2 rounded-md text-lg font-medium hover:bg-gray-300 transition"
-                        >
-                            ❤️ Add to Favorites
-                        </button>
-
-                        {/* Apply Now */}
-                        <a
-                          href={job["Job URL"] || "#"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="bg-gray-900 text-white px-6 py-2 rounded-md text-lg font-medium hover:bg-gray-800 transition"
-                        >
-                          Apply Now
-                        </a>
-                                                
-                    </div>
-                </div>
-            </div>
-
-            {/* Close Button (floating) */}
+        {/* Buttons */}
+        <div className="mt-6 flex flex-col sm:flex-row sm:justify-end gap-3">
+          {isQuick && (
             <button
-                style={{
-                    position: "fixed",
-                    bottom: "30px",
-                    right: "30px",
-                    cursor: "pointer",
-                    background: "#111",
-                    color: "#fff",
-                    width: "60px",
-                    height: "60px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: "12px",
-                    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)",
-                    zIndex: 9999,
-                    transition: "opacity 0.3s ease-in-out",
-                }}
-                onClick={onClose}
-                aria-label="Close modal"
+              onClick={() => window.location.href = `/jobs/${job._id}`}
+              className="w-full sm:w-auto bg-gray-900 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-gray-800 transition"
             >
-                <svg
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="white"
-                    strokeWidth={2.5}
-                    width="26"
-                    height="26"
-                >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+              View Details
             </button>
-        </>
-    );
+          )}
+
+          <button
+            onClick={shareJob}
+            className="w-full sm:w-auto bg-gray-200 text-gray-800 px-5 py-2 rounded-md text-sm font-medium hover:bg-gray-300 transition flex items-center justify-center gap-2"
+          >
+            <FaShareAlt />
+            Share Job
+          </button>
+
+          {job["Job URL"] && (
+            <a
+              href={job["Job URL"]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto bg-green-600 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-green-700 transition text-center"
+            >
+              Apply Now
+            </a>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
 }

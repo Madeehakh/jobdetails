@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import JobDetailsModal from "../components/JobDetailsModal"; // adjust if path differs
+import JobDetailsModal from "../components/JobDetailsModalRecommendation"; // adjust if path differs
 
 export default function JobResultsList({ jobs }) {
   const [selectedJob, setSelectedJob] = useState(null);
